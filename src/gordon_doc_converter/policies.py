@@ -104,5 +104,10 @@ def select_engines(
         if strict and first is not None and first.code is ErrorCode.UNSUPPORTED_ANNOTATION_MODE:
             raise UnsupportedAnnotationModeError(first.reason, engine=first.engine.value)
         engine = order[0].value if strict and order else None
-        raise EngineUnavailableError("no capable conversion engine is available", engine=engine)
+        message = "no capable conversion engine is available"
+        if rejected:
+            # The probe reasons are fixed strings without paths or hosts, so they are safe to show.
+            details = "; ".join(f"{item.engine.value}: {item.reason}" for item in rejected)
+            message = f"{message} ({details})"
+        raise EngineUnavailableError(message, engine=engine)
     return EngineSelection(tuple(selected), tuple(rejected), allow_fallback=not strict)

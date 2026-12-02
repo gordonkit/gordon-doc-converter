@@ -14,6 +14,8 @@ RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install --no-install-recommends -y libreoffice-writer fonts-noto-cjk curl \
     && rm -rf /var/lib/apt/lists/* \
+    # Fail the build, not the first conversion, if the installed LibreOffice cannot start.
+    && HOME=/tmp soffice --headless --version \
     && useradd --create-home --uid 10001 gordon
 COPY --from=builder /wheels /wheels
 COPY LICENSE NOTICE THIRD_PARTY_NOTICES.txt /usr/share/licenses/gordon-doc-converter/

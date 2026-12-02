@@ -176,3 +176,17 @@ def test_auto_mode_skips_incapable_engine() -> None:
 def test_no_auto_engine_available_has_stable_error() -> None:
     with pytest.raises(EngineUnavailableError, match="no capable"):
         select_engines(ConversionOptions(), LINUX_DESKTOP, ())
+
+
+def test_unavailable_error_names_the_probe_reason() -> None:
+    probe = EngineProbeResult(
+        engine=EngineName.LIBREOFFICE,
+        available=False,
+        reason="LibreOffice version probe exited with code 134",
+    )
+
+    with pytest.raises(EngineUnavailableError) as raised:
+        select_engines(ConversionOptions(), LINUX_DESKTOP, (probe,))
+
+    assert "libreoffice: LibreOffice version probe exited with code 134" in raised.value.message
+    assert raised.value.code.value == "ENGINE_UNAVAILABLE"

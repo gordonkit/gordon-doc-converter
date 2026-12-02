@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Changed
+
+- The "no capable conversion engine is available" error now lists why each engine was
+  rejected, for example `libreoffice: LibreOffice version probe exited with code 134`, so a
+  broken LibreOffice no longer looks like a missing one. The `code` and the other fields are
+  unchanged.
+- The container build now runs `soffice --headless --version`, so an image whose LibreOffice
+  cannot start fails to build instead of failing on the first conversion.
+
 ## [1.1.0] - 2026-11-25
 
 ### Added
