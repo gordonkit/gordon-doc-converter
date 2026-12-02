@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-02
+
+### Fixed
+
+- The container image is rebuilt on the current Debian base, so LibreOffice is one consistent
+  set at 26.8.3.1. The `1.0.0` and `1.1.0` images carry LibreOffice 25.2.3, and an image built
+  on top of them with `apt-get upgrade` could end up with the UNO libraries at 26.8 and the
+  Writer packages at 25.2. `soffice` then aborted on start and every conversion failed.
+
 ### Changed
 
 - The "no capable conversion engine is available" error now lists why each engine was
